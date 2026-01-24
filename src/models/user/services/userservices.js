@@ -38,4 +38,13 @@ const createUser = async (userData) => {
   return await newUser.save();
 };
 
-export { createUser };
+const getAllUsers = async ()=>{
+  return await User.find({});
+}
+
+const findAdmin = async ()=>{
+  return await User.findOne({role:"admin"});
+}
+
+
+export { createUser, getAllUsers, findAdmin };

@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import { createUser } from '../services/userservices.js';
+import { createUser,getAllUsers,findAdmin } from '../services/userservices.js';
 
 const postController = async(req, res) => {
     try {
@@ -25,4 +25,34 @@ const postController = async(req, res) => {
     }
 };
 
-export { postController };
+const getAllUsersController = async (req, res)=>{
+    try {
+        const users = await getAllUsers();
+        res.status(200).json({
+            users,
+            message: "Fetched all Users successfully"
+        })
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Server Error", 
+            error: error.message
+        });
+    }
+}
+
+const findAdminController = async (req,res)=>{
+    try{
+         const admin = await findAdmin();
+            res.status(200).json({
+                admin,
+                message: "Fetched Admin successfully"
+            })
+    }catch(error){
+        res.status(500).json({
+            message: "Server Error", 
+            error: error.message
+        });
+}};
+
+export { postController, getAllUsersController, findAdminController };
